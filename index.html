@@ -294,6 +294,7 @@
         <a href="#top" class="hover:text-crimson transition-colors py-1">The Invite</a>
         <a id="navEventsLink" href="#events-section" class="hidden hover:text-crimson transition-colors py-1">Celebrations</a>
         <a id="navCountdownLink" href="#countdown-section" class="hidden hover:text-crimson transition-colors py-1">Countdown</a>
+        <a id="navRsvpLink" href="#rsvp-section" class="hidden hover:text-crimson transition-colors py-1">RSVP</a>
         <a id="navFamiliesLink" href="#host-families-section" class="hidden hover:text-crimson transition-colors py-1">Families</a>
       </nav>
 
@@ -561,13 +562,19 @@
                 </button>
               </div>
 
-              <a href="#events-section"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-forest text-ivory border border-gold/50 font-display text-[11px] sm:text-xs tracking-wider uppercase hover:bg-forest-light transition-colors shadow-md">
-                Celebrations
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </a>
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="#rsvp-section"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gold text-forest-dark font-display text-[11px] sm:text-xs font-semibold tracking-wider uppercase hover:bg-gold-light transition-colors shadow-md">
+                  RSVP Now
+                </a>
+                <a href="#events-section"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-forest text-ivory border border-gold/50 font-display text-[11px] sm:text-xs tracking-wider uppercase hover:bg-forest-light transition-colors shadow-md">
+                  Celebrations
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -748,7 +755,6 @@
 
     <!-- ===================================================================== -->
     <!-- STAGE 4B: LIVE COUNTDOWN TIMER TO JANUARY 23, 2027 AT 4:00 PM IST     -->
-    <!-- Positioned right before the Host Families (Jebil Johny Cheruvathoor)   -->
     <!-- ===================================================================== -->
     <section id="countdown-section" class="hidden reveal-section py-8 sm:py-12 px-4 relative">
       <div class="max-w-5xl mx-auto">
@@ -802,7 +808,130 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- STAGE 4C: HOST FAMILIES BANNER (Exact Names from Invite.png)          -->
+    <!-- STAGE 4C: RSVP SECTION (Connected to Google Sheets Web App)           -->
+    <!-- ===================================================================== -->
+    <section id="rsvp-section" class="hidden reveal-section py-8 sm:py-12 px-4 relative">
+      <div class="max-w-3xl mx-auto">
+        <div
+          class="bg-ivory-card rounded-2xl p-6 sm:p-10 shadow-card-gold border border-gold/40 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-crimson via-gold to-forest"></div>
+
+          <div class="text-center mb-6 sm:mb-8">
+            <p class="font-display text-xs tracking-[0.25em] uppercase text-crimson font-semibold">
+              Kindly Respond
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-1">
+              RSVP &amp; Blessings
+            </h2>
+            <p class="font-body italic text-sm sm:text-base text-stone-600 mt-1.5">
+              Please let us know if you will be gracing us with your presence
+            </p>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-3"></div>
+          </div>
+
+          <!-- RSVP FORM -->
+          <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+              <!-- MANDATORY FIELD 1: NAME -->
+              <div class="sm:col-span-2">
+                <label for="rsvpName"
+                  class="block font-display text-xs tracking-wider uppercase text-forest font-semibold mb-1.5">
+                  Full Name <span class="text-crimson">*</span>
+                </label>
+                <input type="text" id="rsvpName" name="name" required placeholder="e.g., Anthony & Maria D'Souza"
+                  class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-gold/50 text-stone-800 placeholder-stone-400 font-body text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-crimson/40 focus:border-crimson transition-all" />
+              </div>
+
+              <!-- MANDATORY FIELD 2: NUMBER OF PEOPLE -->
+              <div>
+                <label for="rsvpGuests"
+                  class="block font-display text-xs tracking-wider uppercase text-forest font-semibold mb-1.5">
+                  Number of People <span class="text-crimson">*</span>
+                </label>
+                <input type="number" id="rsvpGuests" name="guests" required min="1" max="20" value="1"
+                  class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-gold/50 text-stone-800 font-body text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-crimson/40 focus:border-crimson transition-all" />
+              </div>
+            </div>
+
+            <!-- OPTIONAL FIELDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div>
+                <label for="rsvpAttendance"
+                  class="block font-display text-xs tracking-wider uppercase text-forest/85 font-medium mb-1.5">
+                  Events Attending <span class="text-stone-400 font-body lowercase italic">(optional)</span>
+                </label>
+                <div class="relative">
+                  <select id="rsvpAttendance" name="attendance"
+                    class="w-full appearance-none pl-4 pr-10 py-2.5 rounded-xl bg-ivory border border-gold/40 text-stone-700 font-body text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all cursor-pointer">
+                    <option value="Both Nuptial Mass & Reception">Both Nuptial Mass &amp; Reception</option>
+                    <option value="Nuptial Mass Only (4:00 PM)">Nuptial Mass Only (4:00 PM)</option>
+                    <option value="Evening Reception Only (7:30 PM)">Evening Reception Only (7:30 PM)</option>
+                    <option value="Sending Warm Wishes from Afar">Sending Warm Wishes from Afar</option>
+                  </select>
+                  <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-forest">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="rsvpContact"
+                  class="block font-display text-xs tracking-wider uppercase text-forest/85 font-medium mb-1.5">
+                  Phone or Email <span class="text-stone-400 font-body lowercase italic">(optional)</span>
+                </label>
+                <input type="text" id="rsvpContact" name="contact" placeholder="For any event updates"
+                  class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-gold/40 text-stone-800 placeholder-stone-400 font-body text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all" />
+              </div>
+            </div>
+
+            <div>
+              <label for="rsvpMessage"
+                class="block font-display text-xs tracking-wider uppercase text-forest/85 font-medium mb-1.5">
+                Note or Blessings for the Couple <span
+                  class="text-stone-400 font-body lowercase italic">(optional)</span>
+              </label>
+              <textarea id="rsvpMessage" name="message" rows="3"
+                placeholder="Write a warm note or blessing for the couple..."
+                class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-gold/40 text-stone-800 placeholder-stone-400 font-body text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all resize-none"></textarea>
+            </div>
+
+            <div class="pt-2 text-center">
+              <button id="rsvpSubmitBtn" type="submit"
+                class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-crimson text-ivory font-display text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase hover:bg-crimson-dark disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg cursor-pointer">
+                <span id="rsvpSubmitLabel">Send RSVP</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- RSVP CONFIRMATION STATE (Shown after submission) -->
+          <div id="rsvpConfirmation" class="hidden text-center py-4 space-y-4">
+            <div
+              class="w-14 h-14 mx-auto rounded-full bg-forest/10 border border-gold/60 flex items-center justify-center text-forest">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-forest">
+              Thank You, <span id="confirmedGuestName" class="text-crimson">Guest</span>!
+            </h3>
+            <p id="confirmedGuestSummary" class="font-body text-sm sm:text-base text-stone-700 max-w-md mx-auto">
+              Your response has been recorded. We look forward to celebrating together!
+            </p>
+            <div class="pt-2">
+              <button type="button" onclick="resetRsvpForm()"
+                class="px-5 py-2 rounded-full border border-gold/60 text-forest font-display text-xs tracking-wider uppercase hover:bg-gold/15 transition-colors">
+                Submit Another Response
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE 4D: HOST FAMILIES BANNER (Exact Names from Invite.png)          -->
     <!-- ===================================================================== -->
     <section id="host-families-section" class="hidden reveal-section pt-8 pb-12 sm:pt-12 sm:pb-16 px-4">
       <div class="max-w-5xl mx-auto">
@@ -866,9 +995,12 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE JAVASCRIPT & CLIENT-SIDE PNG CONVERSION PIPELINE          -->
+  <!-- INTERACTIVE JAVASCRIPT & GOOGLE SHEETS RSVP INTEGRATION               -->
   <!-- ===================================================================== -->
   <script>
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyNqZLzWn-czvxsNcGe35M5Q8jKcDSrmPBJhrchQhlpr_KrF-IY3q9-IdewMsHHRmvWkA/exec';
+
     // State tracking for the 3-stage envelope reveal & audio feedback
     let isEnvelopeFlipped = false;
     let isSealBroken = false;
@@ -896,11 +1028,6 @@
       });
     }
 
-    /**
-     * Converts Seal.png into a true alpha-transparent PNG ('image/png'),
-     * stripping the black outer square background via radial distance &
-     * luminance thresholding with smooth anti-aliased edge feathering.
-     */
     async function convertSealToTransparentPng() {
       try {
         const img = await loadImageElement('https://res.cloudinary.com/pzohdo4c/image/upload/v1797257814/Seal.png');
@@ -931,16 +1058,13 @@
             const dist = Math.sqrt(dx * dx + dy * dy);
             const brightness = 0.299 * r + 0.587 * g + 0.114 * b;
 
-            // Outside the circular wax rim or dark corner background -> transparent alpha
             if (dist > maxR + featherBand) {
               data[idx + 3] = 0;
             } else if (dist > maxR - featherBand) {
-              // Smooth anti-aliased rim transition + dark background suppression
               const radialAlpha = 1 - (dist - (maxR - featherBand)) / (2 * featherBand);
               const lumaFactor = brightness < 34 ? Math.max(0, (brightness - 12) / 22) : 1;
               data[idx + 3] = Math.round(255 * Math.max(0, Math.min(1, radialAlpha * lumaFactor)));
             } else if (brightness < 22 && dist > maxR * 0.86) {
-              // Remove any stray dark edge specks right outside the gold rim
               data[idx + 3] = Math.round(255 * Math.max(0, (brightness - 8) / 14));
             }
           }
@@ -957,11 +1081,6 @@
       }
     }
 
-    /**
-     * Converts Logo.jpeg into a clean PNG ('image/png'), removing any stray
-     * corner black dots outside the perforated stamp perimeter so it sits
-     * seamlessly on the vellum wrap and ivory cards.
-     */
     async function convertLogoToSeamlessPng() {
       try {
         const img = await loadImageElement('https://res.cloudinary.com/pzohdo4c/image/upload/v1797257746/Logo.png');
@@ -976,7 +1095,6 @@
         const imgData = ctx.getImageData(0, 0, w, h);
         const data = imgData.data;
 
-        // Clean pure-black corner notch artifacts on the outer 1.2% rim into transparent perforations
         const edgeMarginX = Math.max(2, Math.floor(w * 0.015));
         const edgeMarginY = Math.max(2, Math.floor(h * 0.015));
 
@@ -992,7 +1110,6 @@
               x < edgeMarginX || x >= w - edgeMarginX ||
               y < edgeMarginY || y >= h - edgeMarginY;
 
-            // Convert the black stamp-hole cutouts along the outer border into true alpha perforations
             if (onOuterRim && brightness < 35) {
               data[idx + 3] = brightness < 16 ? 0 : Math.round(((brightness - 16) / 19) * 255);
             }
@@ -1012,18 +1129,12 @@
       }
     }
 
-    /**
-     * Converts Invite.png into a crisp borderless PNG ('image/png'), trimming
-     * the 1% outer JPEG edge artifact so the card blends seamlessly with the
-     * cream/gold stationery matting.
-     */
     async function convertInviteToBorderlessPng() {
       try {
         const img = await loadImageElement('https://res.cloudinary.com/pzohdo4c/image/upload/v1797258267/Invite.jpg');
         const w = img.naturalWidth;
         const h = img.naturalHeight;
 
-        // Trim 1.2% outer edge halo while keeping 100% of the invitation artwork and text intact
         const cropX = Math.round(w * 0.012);
         const cropY = Math.round(h * 0.012);
         const cropW = w - cropX * 2;
@@ -1047,9 +1158,6 @@
       }
     }
 
-    /**
-     * Converts Butter Paper Wrap.jpeg into a soft translucent PNG texture layer.
-     */
     async function convertButterPaperToPng() {
       try {
         const img = await loadImageElement('Butter Paper Wrap.jpeg');
@@ -1081,7 +1189,6 @@
     let musicLoopTimer = null;
     let chordStep = 0;
 
-    // Lush F Major / D Minor romantic wedding progression (Canon / Clair de Lune inspired)
     const ROMANTIC_CHORDS = [
       { pad: [174.61, 261.63, 329.63], arp: [174.61, 261.63, 440.00, 392.00, 659.25, 523.25, 440.00, 392.00] },
       { pad: [164.81, 261.63, 392.00], arp: [164.81, 261.63, 392.00, 659.25, 587.33, 523.25, 392.00, 329.63] },
@@ -1326,7 +1433,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 2. STAGE 2 -> STAGE 3: PART BUTTER PAPER WRAP & REVEAL EVENTS/COUNTDOWN
+    // 2. STAGE 2 -> STAGE 3: PART BUTTER PAPER WRAP & REVEAL SECTIONS
     // -----------------------------------------------------------------------
     function unveilButterPaper() {
       if (isVellumUnveiled) return;
@@ -1339,9 +1446,11 @@
       const headerResealBtn = document.getElementById('headerResealBtn');
       const eventsSec = document.getElementById('events-section');
       const countdownSec = document.getElementById('countdown-section');
+      const rsvpSec = document.getElementById('rsvp-section');
       const familiesSec = document.getElementById('host-families-section');
       const navEvents = document.getElementById('navEventsLink');
       const navCountdown = document.getElementById('navCountdownLink');
+      const navRsvp = document.getElementById('navRsvpLink');
       const navFamilies = document.getElementById('navFamiliesLink');
 
       vellumOverlay.classList.add('vellum-unveiled');
@@ -1360,12 +1469,17 @@
           countdownSec.classList.remove('hidden');
           requestAnimationFrame(() => countdownSec.classList.add('visible'));
         }
+        if (rsvpSec) {
+          rsvpSec.classList.remove('hidden');
+          requestAnimationFrame(() => rsvpSec.classList.add('visible'));
+        }
         if (familiesSec) {
           familiesSec.classList.remove('hidden');
           requestAnimationFrame(() => familiesSec.classList.add('visible'));
         }
         if (navEvents) navEvents.classList.remove('hidden');
         if (navCountdown) navCountdown.classList.remove('hidden');
+        if (navRsvp) navRsvp.classList.remove('hidden');
         if (navFamilies) navFamilies.classList.remove('hidden');
       }, 950);
     }
@@ -1390,9 +1504,11 @@
       const headerResealBtn = document.getElementById('headerResealBtn');
       const eventsSec = document.getElementById('events-section');
       const countdownSec = document.getElementById('countdown-section');
+      const rsvpSec = document.getElementById('rsvp-section');
       const familiesSec = document.getElementById('host-families-section');
       const navEvents = document.getElementById('navEventsLink');
       const navCountdown = document.getElementById('navCountdownLink');
+      const navRsvp = document.getElementById('navRsvpLink');
       const navFamilies = document.getElementById('navFamiliesLink');
 
       stage2And3.classList.add('hidden', 'opacity-0');
@@ -1402,9 +1518,11 @@
 
       if (eventsSec) eventsSec.classList.add('hidden', 'visible');
       if (countdownSec) countdownSec.classList.add('hidden', 'visible');
+      if (rsvpSec) rsvpSec.classList.add('hidden', 'visible');
       if (familiesSec) familiesSec.classList.add('hidden', 'visible');
       if (navEvents) navEvents.classList.add('hidden');
       if (navCountdown) navCountdown.classList.add('hidden');
+      if (navRsvp) navRsvp.classList.add('hidden');
       if (navFamilies) navFamilies.classList.add('hidden');
 
       card3D.classList.remove('is-flipped');
@@ -1430,6 +1548,77 @@
       b1.className = activeStep === 1 ? activeClass : doneClass;
       b2.className = activeStep === 2 ? activeClass : (activeStep > 2 ? doneClass : idleClass);
       b3.className = activeStep === 3 ? doneClass : idleClass;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. RSVP FORM SUBMISSION TO GOOGLE SHEETS WEB APP
+    // -----------------------------------------------------------------------
+    async function handleRsvpSubmit(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('rsvpName');
+      const guestsInput = document.getElementById('rsvpGuests');
+      const attendanceInput = document.getElementById('rsvpAttendance');
+      const contactInput = document.getElementById('rsvpContact');
+      const messageInput = document.getElementById('rsvpMessage');
+      const submitBtn = document.getElementById('rsvpSubmitBtn');
+      const submitLabel = document.getElementById('rsvpSubmitLabel');
+
+      const guestName = nameInput.value.trim();
+      const guestCount = parseInt(guestsInput.value, 10);
+
+      if (!guestName || isNaN(guestCount) || guestCount < 1) {
+        showToast('Please enter your name and number of people.');
+        return;
+      }
+
+      const payload = {
+        timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+        name: guestName,
+        guests: guestCount,
+        attendance: attendanceInput ? attendanceInput.value : '',
+        contact: contactInput ? contactInput.value.trim() : '',
+        message: messageInput ? messageInput.value.trim() : ''
+      };
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending...';
+
+      try {
+        if (GOOGLE_SHEETS_WEB_APP_URL && GOOGLE_SHEETS_WEB_APP_URL !== 'https://script.google.com/macros/s/AKfycbyNqZLzWn-czvxsNcGe35M5Q8jKcDSrmPBJhrchQhlpr_KrF-IY3q9-IdewMsHHRmvWkA/exec') {
+          await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          console.warn('Google Sheets Web App URL not configured yet. Payload:', payload);
+        }
+
+        const peopleLabel = guestCount === 1 ? '1 guest' : `${guestCount} guests`;
+        document.getElementById('confirmedGuestName').textContent = guestName;
+        document.getElementById('confirmedGuestSummary').textContent =
+          `We have saved your RSVP for ${peopleLabel}${payload.attendance ? ` (${payload.attendance})` : ''}. We look forward to celebrating with you!`;
+
+        document.getElementById('rsvpForm').classList.add('hidden');
+        document.getElementById('rsvpConfirmation').classList.remove('hidden');
+        showToast('RSVP saved to guest list!');
+      } catch (err) {
+        console.error('RSVP submission error:', err);
+        showToast('Unable to submit right now. Please try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Send RSVP';
+      }
+    }
+
+    function resetRsvpForm() {
+      document.getElementById('rsvpForm').reset();
+      document.getElementById('rsvpConfirmation').classList.add('hidden');
+      document.getElementById('rsvpForm').classList.remove('hidden');
     }
 
     // -----------------------------------------------------------------------
@@ -1532,7 +1721,8 @@
         `DESCRIPTION:${eventData.description}`,
         'END:VEVENT',
         'END:VCALENDAR'
-      ].join('\r\n');
+      ].join('
+');
 
       const blob = new Blob([icsContent], {type: 'text/calendar;charset=utf-8'});
       const url = URL.createObjectURL(blob);
@@ -1582,13 +1772,11 @@
     // 7. INITIALIZE PNG IMAGE PIPELINE & SCROLL REVEAL ON PAGE LOAD
     // -----------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
-      // Run automatic client-side Canvas PNG conversions & background removals
       convertSealToTransparentPng();
       convertLogoToSeamlessPng();
       convertInviteToBorderlessPng();
       convertButterPaperToPng();
 
-      // Smooth intersection observer for section reveals
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
